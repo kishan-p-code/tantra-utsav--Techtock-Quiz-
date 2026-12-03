@@ -3,7 +3,7 @@
 -- Run this entire script in your Supabase Dashboard -> SQL Editor
 -- ============================================================================
 
-create table if not exists public.registrations_QuizParadox (
+create table if not exists public.registrations_quizparadox (
     id uuid primary key default gen_random_uuid(),
     full_name text not null,
     email text not null,
@@ -20,39 +20,39 @@ create table if not exists public.registrations_QuizParadox (
     created_at timestamptz not null default now()
 );
 
-create index if not exists registrations_QuizParadox_created_at_idx
-    on public.registrations_QuizParadox (created_at desc);
+create index if not exists registrations_quizparadox_created_at_idx
+    on public.registrations_quizparadox (created_at desc);
 
-create index if not exists registrations_QuizParadox_payment_status_idx
-    on public.registrations_QuizParadox (payment_status);
+create index if not exists registrations_quizparadox_payment_status_idx
+    on public.registrations_quizparadox (payment_status);
 
 grant usage on schema public to anon, authenticated;
-grant insert on table public.registrations_QuizParadox to anon, authenticated;
-grant select, update on table public.registrations_QuizParadox to authenticated;
+grant insert on table public.registrations_quizparadox to anon, authenticated;
+grant select, update on table public.registrations_quizparadox to authenticated;
 
-alter table public.registrations_QuizParadox enable row level security;
+alter table public.registrations_quizparadox enable row level security;
 
-drop policy if exists "Allow public registration insert" on public.registrations_QuizParadox;
+drop policy if exists "Allow public registration insert" on public.registrations_quizparadox;
 create policy "Allow public registration insert"
-    on public.registrations_QuizParadox
+    on public.registrations_quizparadox
     for insert
     to anon, authenticated
     with check (
         payment_status = 'pending'
     );
 
-drop policy if exists "Allow authenticated admins to view registrations" on public.registrations_QuizParadox;
+drop policy if exists "Allow authenticated admins to view registrations" on public.registrations_quizparadox;
 create policy "Allow authenticated admins to view registrations"
-    on public.registrations_QuizParadox
+    on public.registrations_quizparadox
     for select
     to authenticated
     using (
         lower(auth.jwt() ->> 'email') = 'kaydjjbjdbjdkndos@gmail.com'
     );
 
-drop policy if exists "Allow authenticated admins to update registrations" on public.registrations_QuizParadox;
+drop policy if exists "Allow authenticated admins to update registrations" on public.registrations_quizparadox;
 create policy "Allow authenticated admins to update registrations"
-    on public.registrations_QuizParadox
+    on public.registrations_quizparadox
     for update
     to authenticated
     using (

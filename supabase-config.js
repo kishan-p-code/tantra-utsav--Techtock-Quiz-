@@ -6,7 +6,7 @@ window.TIMEVERSE_CONFIG = {
     // 1. Event Metadata & Table
     EVENT_NAME: "QuizParadox (Quiz) 2026",
     EVENT_SLUG: "QuizParadox",
-    TABLE_NAME: "registrations_QuizParadox",
+    TABLE_NAME: "registrations_quizparadox",
 
     // 2. Supabase Project URL & Anon Key
     SUPABASE_URL: "https://yfolftrnizksbxtufhsf.supabase.co",
