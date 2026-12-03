@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registration | Techtock (Quiz) 2026</title>
+<title>Registration | QuizParadox (Quiz) 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -140,19 +140,19 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
 <div class="dial dial-bl" aria-hidden="true"></div>
 <div class="floaters" id="floaters" aria-hidden="true"></div>
 
-<nav class="top-nav"><a href="./index.html" class="nav-link">&larr; Back to TECHTOCK Home</a></nav>
+<nav class="top-nav"><a href="./index.html" class="nav-link">&larr; Back to QuizParadox Home</a></nav>
 
 <div class="form-wrapper">
   <div class="setup-banner" id="setupBanner"><strong>Supabase configuration needed.</strong> Add your Project URL and Anon Key in <code>supabase-config.js</code> and run <code>supabase-setup.sql</code> before accepting live submissions.</div>
 
   <div class="card header-card">
     <span class="event-badge"><span class="hourglass">&#8987;</span> Tantra Utsav 2026–27 &bull; Quiz &bull; Chrono Arena</span>
-    <h1>Techtock (Quiz) 2026 — Registration</h1>
+    <h1>QuizParadox (Quiz) 2026 — Registration</h1>
     <p class="header-desc">Fill in your team, member and payment details. The organizing team will verify your registration after checking your payment screenshot.</p>
     <div class="header-meta">
       <span class="required-note">* Required</span>
-      <span>Team size: 1–2 members</span>
-      <span>Fee: ₹50 / person</span>
+      <span>Team size: 2 members</span>
+      <span>Fee: ₹100 / team (₹50 / person)</span>
       <span>4 competitive rounds</span>
     </div>
   </div>
@@ -179,7 +179,7 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
   <form id="registrationForm" novalidate>
    <div class="stack">
     <div class="progress-bar-card" aria-live="polite">
-      <div class="progress-meta"><span>Completion: <strong id="progressText">0 / 7 fields ready</strong></span><span class="draft-pill" id="draftStatusPill">Draft saved</span></div>
+      <div class="progress-meta"><span>Completion: <strong id="progressText">0 / 8 fields ready</strong></span><span class="draft-pill" id="draftStatusPill">Draft saved</span></div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
@@ -197,12 +197,11 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
     <div class="card">
       <div class="chrono-step">Epoch 02 // Crew Roster</div>
       <h2 class="section-heading">Team size &amp; members</h2>
-      <p class="section-sub">₹50 per person: 1 member ₹50, 2 members ₹100.</p>
+      <p class="section-sub">Fixed team size of 2 members — ₹100 per team (₹).</p>
       <div class="field-group">
         <label class="field-label">Number of team members <span class="req">*</span></label>
         <div class="radio-grid" id="memberCountGroup">
-          <label class="radio-option selected"><input type="radio" name="numberOfMembers" value="1" checked><span>1 member — ₹50</span></label>
-          <label class="radio-option"><input type="radio" name="numberOfMembers" value="2"><span>2 members — ₹100</span></label>
+          <label class="radio-option selected"><input type="radio" name="numberOfMembers" value="2" checked><span>2 members — ₹100</span></label>
         </div>
       </div>
       <div class="field-group">
@@ -210,7 +209,7 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
         <div class="field-hint" id="memberNamesHint"></div>
         <div class="members-stack">
           <div class="member-row" id="member1Row"><div class="member-row-header"><span class="member-badge">Member 1 (team lead)</span><span class="member-auto-tag" id="member1SyncBadge">Synced with lead</span></div><input type="text" id="member1Name" placeholder="Member 1 full name" required><div class="field-error-msg" id="member1NameError"></div></div>
-          <div class="member-row" id="member2Row" style="display:none"><div class="member-row-header"><span class="member-badge">Member 2 (teammate)</span></div><input type="text" id="member2Name" placeholder="Member 2 full name"><div class="field-error-msg" id="member2NameError"></div></div>
+          <div class="member-row" id="member2Row"><div class="member-row-header"><span class="member-badge">Member 2 (teammate)</span></div><input type="text" id="member2Name" placeholder="Member 2 full name" required><div class="field-error-msg" id="member2NameError"></div></div>
         </div>
       </div>
     </div>
@@ -226,7 +225,7 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
           <div class="qr-details">
             <h3 id="payeeNameText"></h3>
             <div class="fee-pill" id="feePill"></div>
-            <p id="feeText">₹50 per person (1 member: ₹50 | 2 members: ₹100)</p>
+            <p id="feeText">₹ (2 members: ₹100)</p>
             <div class="upi-actions">
               <div class="upi-chip"><span>UPI ID: <span id="upiIdText"></span></span><button type="button" class="copy-btn" id="copyUpiBtn">Copy</button></div>
               <a href="#" class="upi-app-btn" id="upiAppBtn">Pay via UPI app</a>
@@ -258,24 +257,24 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
   <div class="card success-card" id="successCard">
     <div class="success-icon">&#10003;</div>
     <h2 style="font-size:1.35rem;margin-bottom:6px">Registration submitted</h2>
-    <p style="color:var(--text-secondary);font-size:.9375rem">Thank you for registering for <strong>Techtock (Quiz) 2026</strong>. Your payment screenshot is uploaded and <strong>pending verification</strong> by the admin team.</p>
+    <p style="color:var(--text-secondary);font-size:.9375rem">Thank you for registering for <strong>QuizParadox (Quiz) 2026</strong>. Your payment screenshot is uploaded and <strong>pending verification</strong> by the admin team.</p>
     <div class="success-summary" id="successSummary"></div>
     <p id="emailNotice" style="font-size:.85rem;color:var(--text-secondary);margin-bottom:12px"></p>
     <div class="success-actions">
-      <a href="https://chat.whatsapp.com/CrIOaciIDD9DcQdzLD6b3x" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none">Join official WhatsApp group</a>
+      <a href="https://chat.whatsapp.com/JGtug4Z70YUFSFLR2HPfAA?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none">Join official WhatsApp group</a>
       <button type="button" class="btn-outline" id="printPassBtn">Print / save pass</button>
       <button type="button" class="btn-outline" id="registerAnotherBtn">Submit another response</button>
     </div>
   </div>
 
-  <p class="footer-note">Techtock (Quiz) 2026 &bull; Tantra Utsav &bull; <a href="./admin.html">Admin dashboard</a></p>
+  <p class="footer-note">QuizParadox (Quiz) 2026 &bull; Tantra Utsav &bull; <a href="./admin.html">Admin dashboard</a></p>
 </div>
 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
   const cfg = window.TIMEVERSE_CONFIG || {};
-  const DRAFT_KEY = "timeverse_reg_draft_techtock_v1";
+  const DRAFT_KEY = "timeverse_reg_draft_QuizParadox_v1";
   const isConfigured = cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && cfg.SUPABASE_URL !== "YOUR_SUPABASE_URL" && cfg.SUPABASE_ANON_KEY !== "YOUR_SUPABASE_ANON_KEY";
   const supabaseClient = isConfigured && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
   if (!supabaseClient) $("setupBanner").style.display = "block";
@@ -301,10 +300,10 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
         form = $("registrationForm");
 
   const upiId = cfg.UPI_ID || "kishanprajpati154@okhdfcbank";
-  const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - Techtock Quiz";
+  const payeeName = cfg.PAYEE_NAME || "Tantra Utsav - QuizParadox Quiz";
   const feePerPerson = Number(cfg.FEE_PER_PERSON) > 0 ? Number(cfg.FEE_PER_PERSON) : 50;
   const organizerEmail = cfg.ORGANIZER_EMAIL || "tantrautsav26@gmail.com";
-  const MIN_M = 1, MAX_M = 2;
+  const MIN_M = 2, MAX_M = 2;
   $("upiIdText").textContent = upiId;
   $("payeeNameText").textContent = payeeName;
   if (cfg.REGISTRATION_FEE_TEXT) $("feeText").textContent = cfg.REGISTRATION_FEE_TEXT;
@@ -320,7 +319,7 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(180,83,9,.14)}
   function getQrImage(n) { return (cfg.PAYMENT_QR_BY_SIZE || {})[n] || ""; }
   function buildUpi(amount) {
     const t = teamNameInput.value.trim();
-    const note = t ? `Techtock 2026 - ${t.slice(0, 24)}` : "Techtock (Quiz) 2026";
+    const note = t ? `QuizParadox 2026 - ${t.slice(0, 24)}` : "QuizParadox (Quiz) 2026";
     return `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
   }
   function renderPayment() {
